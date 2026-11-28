@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, About, Updates, Contact, NotFound } from './pages/Public.jsx'
 import ContactLinks from './components/ContactLinks.jsx'
+import { NewsList, NewsArticle } from './pages/News.jsx'
 
-const links = [['/', 'Home'], ['/about', 'About'], ['/updates', 'Updates'], ['/contact', 'Contact']]
+const links = [['/', 'Home'], ['/news', 'News'], ['/about', 'About'], ['/updates', 'Updates'], ['/contact', 'Contact']]
 
 export default function App() {
   const [content, setContent] = useState(null)
@@ -60,6 +61,8 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home c={content} />} />
+          <Route path="/news" element={<NewsList />} />
+          <Route path="/news/:id" element={<NewsArticle />} />
           <Route path="/about" element={<About c={content} />} />
           <Route path="/updates" element={<Updates c={content} />} />
           <Route path="/contact" element={<Contact c={content} />} />
