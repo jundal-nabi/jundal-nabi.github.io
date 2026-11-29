@@ -34,7 +34,7 @@ export const Home = ({ c }) => (
     </div>
 
     <section className="container section">
-      <h2>What we do</h2>
+      <h2>What we are trying to do</h2>
       <Cards items={c.activities} />
     </section>
 

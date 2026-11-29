@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, About, Updates, Contact, NotFound } from './pages/Public.jsx'
 import ContactLinks from './components/ContactLinks.jsx'
+import { FaSun, FaMoon } from 'react-icons/fa6'
 import { NewsList, NewsArticle } from './pages/News.jsx'
 
 const links = [['/', 'Home'], ['/news', 'News'], ['/about', 'About'], ['/updates', 'Updates'], ['/contact', 'Contact']]
@@ -10,6 +11,16 @@ export default function App() {
   const [content, setContent] = useState(null)
   const [error, setError] = useState('')
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme')
+    if (saved) return saved
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+  }, [theme])
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -49,6 +60,11 @@ export default function App() {
               <small>{content.tagline}</small>
             </span>
           </Link>
+          <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+
+            {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+
+          </button>
           <button className="menu-button" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? '✕ Close' : '☰ Menu'}
           </button>
